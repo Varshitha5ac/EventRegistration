@@ -1,104 +1,189 @@
-# DevOps Project
+# Event Registration System
 
-## Project Overview
+## Overview
 
-This repository provides a DevOps automation and management platform built to streamline deployment workflows, infrastructure provisioning, and application monitoring. It includes a backend API for orchestrating pipelines, deploying services, and managing environment configurations.
+Event Registration System is a web application built using Node.js, Express.js, HTML, CSS, JavaScript, and MySQL. It allows users to register for events by submitting their details through a registration form. The application validates user inputs and stores registration data securely in a MySQL database.
 
 ## Features
 
-- Automated deployment workflows
-- API-driven pipeline management
-- Environment configuration handling
-- Docker-based local development
-- Modular service structure
-- Logging and basic error handling
+- User-friendly event registration form
+- Event selection using dropdown menu
+- Form validation
+  - Name validation
+  - Gmail address validation
+  - 10-digit phone number validation
+- MySQL database integration
+- Store registration details permanently
+- View all registrations through API endpoint
+- Duplicate registration prevention using unique email constraint
+- REST API based backend
 
 ## Tech Stack
 
+### Frontend
+- HTML
+- CSS
+- JavaScript
+
+### Backend
 - Node.js
 - Express.js
-- Docker
-- Docker Compose
+
+### Database
+- MySQL
+
+### Version Control
 - Git
-- REST API
+- GitHub
+
+## Project Structure
+
+```text
+EventRegistration/
+├── index.html
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
 ## Installation
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/Varshitha5ac/EventRegistration.git
-   cd your-repo
-   ```
+### 1. Clone Repository
 
-2. Install dependencies
-   ```bash
-   npm install
-   ```
-
-3. Create environment variables
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Start the application
-   ```bash
-   npm run dev
-   ```
-
-5. Or using Docker
-   ```bash
-   docker-compose up --build
-   ```
-
-## Usage
-
-- Run the application locally with `npm run dev`
-- Access API endpoints via `http://localhost:3000` (or configured port)
-- Use the provided endpoints to manage pipelines, deployments, and environment state
-
-Example:
 ```bash
-curl http://localhost:3000/api/status
+git clone https://github.com/Varshitha5ac/EventRegistration.git
+cd EventRegistration
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Create Database
+
+Login to MySQL:
+
+```bash
+mysql -u root -p
+```
+
+Create database:
+
+```sql
+CREATE DATABASE event_registration;
+
+USE event_registration;
+
+CREATE TABLE registrations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    phone VARCHAR(15),
+    event_name VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### 4. Configure Database Connection
+
+Update database credentials in `server.js`:
+
+```js
+const db = mysql.createConnection({
+    host: "localhost",
+    user: "YOUR_USERNAME",
+    password: "YOUR_PASSWORD",
+    database: "event_registration"
+});
+```
+
+### 5. Start Server
+
+```bash
+node server.js
+```
+
+Server runs at:
+
+```text
+http://localhost:3000
 ```
 
 ## API Endpoints
 
-- `GET /api/status`
-  - Returns service health and status information
-- `GET /api/pipelines`
-  - Lists available pipelines
-- `POST /api/pipelines`
-  - Creates a new pipeline
-- `GET /api/deployments`
-  - Retrieves deployment records
-- `POST /api/deploy`
-  - Triggers a deployment
-- `GET /api/config`
-  - Fetches current configuration values
+### Home Page
 
-> Adjust endpoint paths as required based on the actual API implementation.
+```http
+GET /
+```
 
-## Folder Structure
+Loads the event registration form.
 
-- `src/`
-  - `controllers/`
-  - `routes/`
-  - `services/`
-  - `models/`
-  - `config/`
-- `tests/`
-- `docker/`
-- `scripts/`
-- `.env.example`
-- `docker-compose.yml`
-- `package.json`
+### Register for Event
+
+```http
+POST /register
+```
+
+Request Body:
+
+```json
+{
+  "name": "John Doe",
+  "email": "johndoe@gmail.com",
+  "phone": "9876543210",
+  "event": "Hackathon"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Registration Successful!"
+}
+```
+
+### View Registrations
+
+```http
+GET /registrations
+```
+
+Returns all registered users.
+
+## Validation Rules
+
+- Name must contain at least 3 characters
+- Only valid Gmail addresses are accepted
+- Phone number must contain exactly 10 digits
+- Event selection is mandatory
+
+## Sample Workflow
+
+1. User opens the registration page.
+2. User enters registration details.
+3. Validation checks are performed.
+4. Data is stored in MySQL.
+5. Success message is displayed.
+6. Admin can view registrations through the API.
 
 ## Future Enhancements
 
-- Add CI/CD pipeline integration (GitHub Actions, GitLab CI, Jenkins)
-- Support Kubernetes deployments
-- Add authentication and RBAC
-- Implement detailed metrics and monitoring dashboards
-- Add support for multiple cloud providers
-- Expand automated testing coverage
+- Admin Dashboard
+- Search Registrations
+- Edit/Delete Registrations
+- Export Registrations to Excel
+- Email Confirmation
+- QR Code Generation
+- Authentication and Authorization
+- Event Capacity Management
 
+## Author
+
+**Varshitha Narla**
+
+GitHub: https://github.com/Varshitha5ac
