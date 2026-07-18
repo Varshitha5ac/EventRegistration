@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 350px;
+            margin: 50px auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #msg {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Registration</h2>
+
+    <input type="text" id="name" placeholder="Full Name" required>
+
+    <input type="email" id="email" placeholder="Email" required>
+
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <select id="event">
+        <option value="Technical Workshop">Technical Workshop</option>
+        <option value="Coding Contest">Coding Contest</option>
+        <option value="Project Expo">Project Expo</option>
+    </select>
+
+    <button onclick="registerUser()">Register</button>
+
+    <p id="msg"></p>
+
+    <script>
+        async function registerUser() {
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const event = document.getElementById("event").value;
+
+            const response = await fetch("/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    phone,
+                    event
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("msg").innerHTML =
+                data.message;
+        }
+    </script>
+
+</body>
+</html>
