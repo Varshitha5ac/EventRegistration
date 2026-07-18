@@ -45,10 +45,18 @@
 
     <input type="text" id="name" placeholder="Full Name" required>
 
-    <input type="email" id="email" placeholder="Email" required>
-
-    <input type="tel" id="phone" placeholder="Phone Number" required>
-
+    <input
+    type="email"
+    id="email"
+    required
+>
+<input
+    type="tel"
+    id="phone"
+    maxlength="10"
+    pattern="[0-9]{10}"
+    required
+>
     <select id="event">
         <option value="Technical Workshop">Technical Workshop</option>
         <option value="Coding Contest">Coding Contest</option>
